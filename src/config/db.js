@@ -1,22 +1,41 @@
-// src/config/db.js
-
 const { Pool } = require('pg');
-require('dotenv').config();
 
 const pool = new Pool({
-    user: process.env.DB_USER,
+
     host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
+
+    user: process.env.DB_USER,
+
     password: process.env.DB_PASSWORD,
+
+    database: process.env.DB_NAME,
+
     port: process.env.DB_PORT,
+
+    ssl: {
+        rejectUnauthorized: false
+    }
+
 });
 
+
+// TEST CONEXIÓN
 pool.connect()
     .then(() => {
-        console.log('✅ Conectado a PostgreSQL');
+
+        console.log(
+            '✅ Conectado a PostgreSQL'
+        );
+
     })
-    .catch((err) => {
-        console.error('❌ Error de conexión:', err);
+    .catch((error) => {
+
+        console.error(
+            '❌ Error de conexión:',
+            error
+        );
+
     });
+
 
 module.exports = pool;
