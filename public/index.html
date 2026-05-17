@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulador de Estudio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-5">
+
+    <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+        <!-- DASHBOARD -->
+        <div class="max-w-3xl mx-auto mb-5 flex gap-3">
+
+            <a href="/agregar.html" class="bg-blue-600 text-white px-4 py-2 rounded">
+                ➕ Agregar Preguntas
+            </a>
+
+            <a href="/test-db" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded">
+                🗄 Verificar PostgreSQL
+            </a>
+
+        </div>
+
+        <!-- TÍTULO -->
+        <h1 class="text-3xl font-bold text-center mb-6">
+            Simulador de Estudio
+        </h1>
+
+
+        <!-- CONTENIDO -->
+        <div id="contenidoPregunta">
+
+        </div>
+
+
+        <!-- BOTONES -->
+        <div class="flex justify-between mt-6">
+
+            <button id="btnAnterior" class="bg-gray-500 text-white px-5 py-2 rounded">
+                Anterior
+            </button>
+
+            <button id="btnSiguiente" class="bg-blue-600 text-white px-5 py-2 rounded">
+                Siguiente
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTADOS -->
+    <div id="resultadoFinal" class="max-w-4xl mx-auto mt-10"></div>
+
+
+    <script src="./app.js"></script>
+
+</body>
+
+</html>
