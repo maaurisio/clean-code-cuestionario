@@ -1,46 +1,83 @@
 // src/controllers/preguntas.js
 
-const pool = require('../config/db');
 
+const pool = require('../config/db');
+const cloudinary = require('../config/cloudinary');
 
 // =============================
 // GUARDAR PREGUNTA
 // =============================
+
 const guardarPregunta = async (req, res) => {
+
     try {
 
-        // Multer guarda el archivo y deja info en req.file
         const imagen = req.file;
 
         if (!imagen) {
+
             return res.status(400).json({
                 error: 'Debe subir una imagen'
             });
+
         }
 
-        // Datos enviados desde el frontend
-        const { opciones, respuesta_correcta } = req.body;
+        const {
+            opciones,
+            respuesta_correcta
+        } = req.body;
 
-        // opciones llega como string JSON
-        const opcionesParseadas = JSON.parse(opciones);
+        const opcionesParseadas =
+            JSON.parse(opciones);
 
-        const nuevaPregunta = await pool.query(
-            `
-      INSERT INTO preguntas
-      (ruta_imagen, opciones, respuesta_correcta)
-      VALUES ($1, $2, $3)
-      RETURNING *
-      `,
-            [
-                `/uploads/${imagen.filename}`,
-                opcionesParseadas,
-                respuesta_correcta
-            ]
-        );
+
+        // ====================================
+        // SUBIR A CLOUDINARY
+        // ====================================
+
+        const resultado =
+            await cloudinary.uploader.upload(
+                imagen.path,
+                {
+                    folder: 'simulador-estudio'
+                }
+            );
+
+
+        // URL CLOUDINARY
+        const imageUrl =
+            resultado.secure_url;
+
+
+        // ====================================
+        // GUARDAR EN POSTGRESQL
+        // ====================================
+
+        const nuevaPregunta =
+            await pool.query(
+
+                `
+                INSERT INTO preguntas
+                (ruta_imagen, opciones, respuesta_correcta)
+                VALUES ($1, $2, $3)
+                RETURNING *
+                `,
+
+                [
+                    imageUrl,
+                    opcionesParseadas,
+                    respuesta_correcta
+                ]
+
+            );
+
 
         res.status(201).json({
+
             mensaje: 'Pregunta guardada correctamente',
+
             pregunta: nuevaPregunta.rows[0]
+
         });
 
     } catch (error) {
@@ -52,9 +89,8 @@ const guardarPregunta = async (req, res) => {
         });
 
     }
+
 };
-
-
 // =============================
 // OBTENER TODAS LAS PREGUNTAS
 // =============================
