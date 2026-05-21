@@ -1,0 +1,80 @@
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #d30707;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b;
+    color: #e6eef8;
+}
+
+/* Dark theme overrides for Tailwind utility classes used in HTML */
+.bg-white {
+    background-color: #0f1724 !important;
+    color: #e6eef8 !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, a, button, label {
+    color: #e6eef8;
+}
+
+.shadow {
+    box-shadow: 0 4px 14px rgba(2,6,23,0.6) !important;
+}
+
+.container {
+    color: #e6eef8;
+}
+
+/* Force dark variants for common Tailwind utility classes used in HTML */
+html, body, .min-h-screen {
+    background-color: #0b0b0b !important;
+}
+
+.bg-white, .bg-gray-100, .bg-gray-50 {
+    background-color: #0f1724 !important;
+    color: #e6eef8 !important;
+}
+
+.bg-blue-600 {
+    background-color: #0a4aa8 !important;
+}
+
+.bg-green-600 {
+    background-color: #0f7a4d !important;
+}
+
+.bg-gray-500 {
+    background-color: #2b3340 !important;
+}
+
+.text-white {
+    color: #e6eef8 !important;
+}
+
+button, a {
+    color: #e6eef8 !important;
+}
+
+/* Ensure cards and shadows look good on dark background */
+.shadow, .shadow-lg {
+    box-shadow: 0 8px 30px rgba(2,6,23,0.7) !important;
+}
+
+/* Links and interactive elements */
+a:hover {
+    opacity: 0.9;
+}
+
+/* Inputs / textareas if present */
+input, textarea, select {
+    background-color: #0f1724 !important;
+    color: #e6eef8 !important;
+    border-color: #22303a !important;
+}
